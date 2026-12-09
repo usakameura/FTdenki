@@ -20,10 +20,11 @@ slugs = {slug: name for name, slug, *_ in CITIES}
 js = """// 閲覧者のおおよその地域（大阪府内の市町村）を見出しに表示する
 // ・URLに ?area=sakai-shi のように付いていればそれを優先（広告のリンク先などで利用）
 // ・なければIPアドレスからおおよその市町村を推定（get.geojs.io）
-// ・大阪府内と判定できない／失敗した場合はHTMLの初期表示（大阪）のまま
+// ・大阪府内と判定できない／失敗した場合はHTMLの初期表示（大阪／大阪府）のまま
+// ・data-geo を付けた要素すべてを置き換える
 (function () {
-  var el = document.querySelector('[data-geo]');
-  if (!el) return;
+  var els = document.querySelectorAll('[data-geo]');
+  if (!els.length) return;
   var ALIAS = %s;
   var SLUG = %s;
   function norm(s) {
@@ -31,7 +32,7 @@ js = """// 閲覧者のおおよその地域（大阪府内の市町村）を見
       .replace(/[^a-z]/g, '');
     for (;;) { var t = s.replace(/(shi|cho|machi|mura|city|town|village)$/, ''); if (t === s || !t) return s; s = t; }
   }
-  function show(name) { if (name) el.textContent = name; }
+  function show(name) { if (name) for (var i = 0; i < els.length; i++) els[i].textContent = name; }
   try {
     var p = new URLSearchParams(location.search).get('area');
     if (p && SLUG[p]) { show(SLUG[p]); return; }

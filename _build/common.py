@@ -57,7 +57,12 @@ def head(title, desc, path, pre, ld, og_type="article"):
 <body>
 '''
 
+def nav_items(pre, indent):
+    return "\n".join(f'{indent}<li><a href="{pre}service/{k}.html">{n}</a></li>' for k, n in SERVICES)
+
 def header(pre):
+    gsub = nav_items(pre, "            ")
+    spsub = nav_items(pre, "      ")
     return f'''
 <header class="site-header">
   <div class="container header-inner">
@@ -67,7 +72,11 @@ def header(pre):
     </a>
     <nav class="gnav" aria-label="メインメニュー">
       <ul>
-        <li><a href="{pre or './'}#service">サービス</a></li>
+        <li class="has-sub"><a href="{pre or './'}#service">サービス</a>
+          <ul class="sub">
+{gsub}
+          </ul>
+        </li>
         <li><a href="{pre}price.html">料金</a></li>
         <li><a href="{pre}area/">対応エリア</a></li>
         <li><a href="{pre}faq.html">よくある質問</a></li>
@@ -82,11 +91,9 @@ def header(pre):
   </div>
   <nav id="sp-nav" class="sp-nav" aria-label="スマホメニュー">
     <ul>
-      <li><a href="{pre}service/rouden.html">漏電調査・修理</a></li>
-      <li><a href="{pre}service/breaker.html">ブレーカーが落ちる・停電</a></li>
-      <li><a href="{pre}service/bunden.html">分電盤交換</a></li>
-      <li><a href="{pre}service/youryou.html">電気容量変更</a></li>
-      <li><a href="{pre}service/ev.html">EV充電設備</a></li>
+      <li class="sp-label">サービス</li>
+{spsub}
+      <li class="sp-label">ご案内</li>
       <li><a href="{pre}price.html">料金</a></li>
       <li><a href="{pre}area/">対応エリア</a></li>
       <li><a href="{pre}faq.html">よくある質問</a></li>
@@ -207,7 +214,8 @@ def area_band(pre, title):
 '''
 
 SERVICES = [("rouden", "漏電調査・修理"), ("breaker", "ブレーカーが落ちる・停電"), ("bunden", "分電盤交換"),
-            ("youryou", "電気容量変更"), ("ev", "EV充電設備の設置")]
+            ("youryou", "電気容量変更"), ("ev", "EV充電設備の設置"),
+            ("reform", "リフォーム"), ("suido", "水道工事・水まわり修理"), ("kanban", "看板の製作・設置"), ("wrapping", "車のラッピング")]
 
 def related(pre, exclude):
     links = "\n".join(f'        <a href="{pre}service/{k}.html">{n}</a>' for k, n in SERVICES if k != exclude)

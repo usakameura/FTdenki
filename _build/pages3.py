@@ -17,6 +17,10 @@ SVC_DESC = {
     "bunden": "古い分電盤の交換、回路の増設、感震ブレーカー付き分電盤への交換に対応します。",
     "youryou": "主幹ブレーカーの見直しや単相3線式への切替など、電気を多く使う暮らしに合わせた工事。",
     "ev": "EV・PHEVの自宅充電用200Vコンセントや充電器を、専用回路から設置します。",
+    "reform": "内装・水まわりのリフォームを、照明やコンセントの移設など電気工事とまとめて。",
+    "suido": "水漏れ、トイレや排水口のつまり、蛇口・水栓の交換など水まわりのトラブルに対応。",
+    "kanban": "店舗・事務所の看板の製作・設置・撤去から、看板照明のLED化まで。",
+    "wrapping": "社用車・宣伝カーのラッピング、ロゴや社名を入れる部分施工、はがし作業。",
 }
 
 def city_page(name, slug, group, lines, note):
@@ -32,7 +36,7 @@ def city_page(name, slug, group, lines, note):
            "provider": business_ref(), "areaServed": {"@type": "City", "name": name}},
           faq_ld(faqs)]
     title = f"{name}の電気工事・漏電修理｜24時間受付・出張費無料｜F&T電気工事"
-    desc = f"{name}の電気工事はF&T電気工事へ。漏電調査、ブレーカーが落ちる・停電、分電盤交換、電気容量変更、EV充電設備の設置に24時間対応。{name}への出張費・お見積りは無料です。"
+    desc = f"{name}の電気工事はF&T電気工事へ。漏電調査、ブレーカーが落ちる・停電、分電盤交換、EV充電設備の設置に24時間対応。リフォーム・水まわり・看板・車のラッピングもご相談ください。{name}への出張費・お見積りは無料です。"
     s = head(title, desc, path, pre, ld)
     s += header(pre) + breadcrumb(pre, [("対応エリア", "./"), (name, None)])
     s += "\n<main>" + hero(pre, f"{name}の電気工事・<em>漏電修理</em>は<br>F&amp;T電気工事へ",
@@ -48,7 +52,7 @@ def city_page(name, slug, group, lines, note):
     <div class="container">
       <div class="sec-head">
         <span class="en">SERVICE</span>
-        <h2>{name}で対応している電気工事</h2>
+        <h2>{name}で対応している工事・サービス</h2>
       </div>
       <div class="grid grid-3 svc-grid">
 {cards}
