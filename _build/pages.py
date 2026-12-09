@@ -1,6 +1,7 @@
 # F&T電気工事 追加ページ生成スクリプト
 import os, sys
 from common import *
+from works import works_section, sorted_works
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 
@@ -20,6 +21,7 @@ def service_page(key, name, title, desc, h1, lead, toc_items, body, prices, faqs
     s += '\n  <section>\n    <div class="container prose">\n' + toc(toc_items) + body
     s += f'\n      <h2 id="price">{name}の料金</h2>\n' + price_table(prices) + notes
     s += '    </div>\n  </section>\n'
+    s += works_section(pre, sorted_works(lambda w: w["service"] == key), f"{name}の施工事例")
     s += faq_section(faqs, f"{name}についてよくあるご質問")
     s += area_band(pre, f"大阪府全域で{name}に対応")
     s += related(pre, key) + cta_box(pre, cta_title) + "</main>\n" + footer(pre)

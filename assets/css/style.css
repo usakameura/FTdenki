@@ -410,3 +410,36 @@ h2,.page-head h1{text-wrap:balance}
   .hero-visual img{width:112px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.14))}
 }
 @media(max-width:899px){.sp-nav{max-height:calc(100vh - 124px);max-height:calc(100dvh - 124px)}}
+
+/* ---------- 施工事例 ---------- */
+.work-grid{display:grid;gap:20px}
+@media(min-width:640px){.work-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.work-grid{grid-template-columns:repeat(3,1fr)}}
+.work-card{display:block;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);color:var(--text);transition:transform .15s,border-color .15s}
+.work-card:hover{text-decoration:none;transform:translateY(-3px);border-color:var(--blue)}
+.work-thumb{aspect-ratio:4/3;background:var(--bg-soft);overflow:hidden}
+.work-thumb img{width:100%;height:100%;object-fit:cover}
+.work-noimg{height:100%;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.85rem}
+.work-body{padding:14px 16px 16px}
+.work-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.work-tags span{font-size:.72rem;font-weight:700;color:var(--blue-dark);background:var(--blue-light);border-radius:999px;padding:1px 10px}
+.work-tags span+span{background:var(--bg-cream);color:#7a5a00}
+.work-card h3{font-size:1rem;line-height:1.5}
+.work-date{font-size:.8rem;color:var(--muted);margin-top:4px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:20px;-webkit-overflow-scrolling:touch}
+.chip{flex:none;font:inherit;font-size:.85rem;font-weight:700;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--text);cursor:pointer;min-height:40px}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.work-empty{background:var(--bg-soft);border-radius:var(--radius);padding:28px 24px;text-align:center;color:var(--muted)}
+.work-empty .tbd{display:inline-block;margin-bottom:12px}
+.work-gallery{display:grid;gap:12px;margin-bottom:28px}
+@media(min-width:640px){.work-gallery{grid-template-columns:repeat(2,1fr)}}
+.work-gallery figure{margin:0;border-radius:12px;overflow:hidden;background:var(--bg-soft)}
+.work-gallery img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.work-gallery figcaption{padding:8px 12px;font-size:.85rem;font-weight:700;text-align:center}
+@media(max-width:639px){
+  .work-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .work-body{padding:10px}
+  .work-card h3{font-size:.85rem}
+  .work-tags span{font-size:.65rem;padding:0 7px}
+  .work-date{font-size:.72rem}
+}

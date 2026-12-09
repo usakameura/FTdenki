@@ -2,6 +2,7 @@
 import os, sys
 from common import *
 from areas_data import CITIES, GROUPS, GROUP_TEXT
+from works import works_section, sorted_works
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 
@@ -80,6 +81,7 @@ def city_page(name, slug, group, lines, note):
     </div>
   </section>
 '''
+    s += works_section(pre, sorted_works(lambda w: w["city"] == slug), f"{name}の施工事例")
     s += faq_section(faqs, f"{name}のお客様からよくあるご質問")
     near = [c for c in CITIES if c[2] == group and c[1] != slug]
     links = "\n".join(f'        <a href="{c[1]}.html">{c[0]}</a>' for c in near)

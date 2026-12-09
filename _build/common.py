@@ -77,6 +77,7 @@ def header(pre):
 {gsub}
           </ul>
         </li>
+        <li><a href="{pre}works.html">施工事例</a></li>
         <li><a href="{pre}price.html">料金</a></li>
         <li><a href="{pre}area/">対応エリア</a></li>
         <li><a href="{pre}faq.html">よくある質問</a></li>
@@ -94,6 +95,7 @@ def header(pre):
       <li class="sp-label">サービス</li>
 {spsub}
       <li class="sp-label">ご案内</li>
+      <li><a href="{pre}works.html">施工事例</a></li>
       <li><a href="{pre}price.html">料金</a></li>
       <li><a href="{pre}area/">対応エリア</a></li>
       <li><a href="{pre}faq.html">よくある質問</a></li>
@@ -272,6 +274,7 @@ def footer(pre):
     <div>
       <h4>ご案内</h4>
       <ul>
+        <li><a href="{pre}works.html">施工事例</a></li>
         <li><a href="{pre}price.html">料金</a></li>
         <li><a href="{pre}area/">対応エリア</a></li>
         <li><a href="{pre}faq.html">よくある質問</a></li>
